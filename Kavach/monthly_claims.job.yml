@@ -1,0 +1,41 @@
+resources:
+  jobs:
+    R4_Monthly_operations:
+      name: R4 Monthly operations
+      tasks:
+        - task_key: Bronze
+          notebook_task:
+            notebook_path: /Workspace/Users/jainanvesha14@gmail.com/Kavach/R1 Raw Landing
+            source: WORKSPACE
+          min_retry_interval_millis: 900000
+          disable_auto_optimization: true
+        - task_key: Silver
+          depends_on:
+            - task_key: Bronze
+          pipeline_task:
+            pipeline_id: fff43586-2c3d-4543-9f41-3b08ab471144
+        - task_key: Gold
+          depends_on:
+            - task_key: Silver
+          notebook_task:
+            notebook_path: /Workspace/Users/jainanvesha14@gmail.com/Kavach/R3 Business model
+              and data protection
+            source: WORKSPACE
+          min_retry_interval_millis: 900000
+          disable_auto_optimization: true
+        - task_key: Audit_Run
+          depends_on:
+            - task_key: Gold
+          notebook_task:
+            notebook_path: /Workspace/Users/jainanvesha14@gmail.com/Kavach/R4 Monthly
+              operations audit
+            source: WORKSPACE
+          min_retry_interval_millis: 900000
+          disable_auto_optimization: true
+      queue:
+        enabled: true
+      parameters:
+        - name: delivery_month
+          default: 2026-09
+      performance_target: PERFORMANCE_OPTIMIZED
+      parent_path: /Workspace/Users/jainanvesha14@gmail.com
